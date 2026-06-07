@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a2a43" />
+  <!-- Defense-in-depth: no inline scripts (blocks injected on*= handlers), fetches pinned to the known APIs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://geocoding-api.open-meteo.com https://marine-api.open-meteo.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://api.bigdatacloud.net; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Surf Forecast — 10-day swell</title>
+  <link rel="preconnect" href="https://marine-api.open-meteo.com" />
+  <link rel="preconnect" href="https://api.open-meteo.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="app-header">
+    <div class="title-row">
+      <h1>🌊 Surf Forecast</h1>
+      <p class="tagline">10-day swell &amp; wind outlook · free marine models</p>
+    </div>
+
+    <div class="controls">
+      <form id="search-form" class="search" autocomplete="off">
+        <input id="search-input" type="text" placeholder="Search a surf spot or town…" aria-label="Search location" />
+        <button type="submit" aria-label="Search">Search</button>
+        <button type="button" id="geo-btn" title="Use my current location" aria-label="Use my current location">📍 Near me</button>
+      </form>
+      <div id="search-results" class="search-results" hidden></div>
+
+      <div class="prefs">
+        <label class="pref">
+          <span>Beach faces</span>
+          <select id="facing-select" title="Direction the beach looks out to sea — improves wind scoring">
+            <option value="">Unknown</option>
+            <option value="0">N</option>
+            <option value="45">NE</option>
+            <option value="90">E</option>
+            <option value="135">SE</option>
+            <option value="180">S</option>
+            <option value="225">SW</option>
+            <option value="270">W</option>
+            <option value="315">NW</option>
+          </select>
+        </label>
+        <label class="pref">
+          <span>Units</span>
+          <select id="units-select">
+            <option value="metric">m · km/h · °C</option>
+            <option value="surf">ft · kt · °C</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="status" class="status">Locating you… allow location access, or search for a spot above.</div>
+
+    <section id="hero" class="hero" hidden></section>
+
+    <section id="forecast" class="forecast" hidden></section>
+
+    <section id="detail" class="detail" hidden>
+      <div class="detail-head">
+        <h2 id="detail-title">Day detail</h2>
+        <button id="detail-close" aria-label="Close detail">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Wave, wind &amp; tide data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      (waves: ECMWF WAM, MeteoFrance MFWAM, NCEP GFS-Wave; tides: MeteoFrance SMOC via Copernicus Marine).
+      Forecasts are estimates and coastal tide accuracy is limited — always check local tide tables and conditions before paddling out.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
